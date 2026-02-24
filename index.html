@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Hub — Lucid</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --border: #e8eaed;
+    --text-primary: #1a1d23;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --accent: #2d5be3;
+
+    /* Section accent colors */
+    --acquire: #2d5be3;
+    --acquire-mid: #5b7ff0;
+    --acquire-bg: #eef3ff;
+    --acquire-border: #c7d6fc;
+
+    --grow: #059669;
+    --grow-mid: #34a87c;
+    --grow-bg: #d1fae5;
+    --grow-border: #a7f3d0;
+
+    --retain: #d97706;
+    --retain-mid: #f59e0b;
+    --retain-bg: #fef3c7;
+    --retain-border: #fde68a;
+
+    --leads: #7c3aed;
+    --leads-mid: #9f67f5;
+    --leads-bg: #f3eeff;
+    --leads-border: #ddd6fe;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    display: flex;
+    min-height: 100vh;
+    font-size: 14px;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 24px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .logo {
+    padding: 18px 20px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+  .logo span.l { color: #e63946; }
+  .logo span.u { color: #f4a261; }
+  .logo span.c { color: #2a9d8f; }
+  .logo span.i { color: #2d5be3; }
+  .logo span.d { color: #7c3aed; }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 18px 20px 5px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 20px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+  }
+  .nav-item:hover { background: var(--bg); color: var(--text-primary); }
+  .nav-item.active {
+    background: var(--acquire-bg);
+    color: var(--acquire);
+    font-weight: 600;
+    border-left-color: var(--acquire);
+  }
+  .nav-item .badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 99px;
+    letter-spacing: 0.03em;
+  }
+  .badge-new { background: #22c55e; color: #fff; }
+  .badge-ai  { background: var(--acquire-bg); color: var(--acquire); border: 1px solid var(--acquire-border); }
+
+  /* sub nav items */
+  .nav-sub {
+    padding: 5px 20px 5px 32px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-sub:hover { color: var(--text-secondary); }
+  .nav-sub.active { color: var(--acquire); font-weight: 500; }
+  .nav-sub::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+
+  /* ── Main ── */
+  .main {
+    flex: 1;
+    padding: 32px 40px 48px;
+    overflow-y: auto;
+    max-width: 1320px;
+  }
+
+  /* ── Page header ── */
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  .page-header-left { display: flex; flex-direction: column; gap: 6px; }
+
+  .page-title {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .page-subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  .page-title-badge {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--acquire-bg);
+    color: var(--acquire);
+    border: 1px solid var(--acquire-border);
+    padding: 2px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.03em;
+  }
+
+  .header-actions { display: flex; gap: 10px; align-items: center; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+  .btn-ghost {
+    background: var(--surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: #c0c8d8; color: var(--text-primary); }
+  .btn-primary {
+    background: var(--acquire);
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(45,91,227,0.3);
+  }
+  .btn-primary:hover { background: #2450cc; }
+
+  /* ── Section ── */
+  .hub-section { margin-bottom: 36px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .section-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1.5px solid;
+  }
+
+  .section-pill.acquire {
+    background: var(--acquire-bg);
+    color: var(--acquire);
+    border-color: var(--acquire-border);
+  }
+  .section-pill.grow {
+    background: var(--grow-bg);
+    color: var(--grow);
+    border-color: var(--grow-border);
+  }
+  .section-pill.retain {
+    background: var(--retain-bg);
+    color: var(--retain);
+    border-color: var(--retain-border);
+  }
+  .section-pill.leads {
+    background: var(--leads-bg);
+    color: var(--leads);
+    border-color: var(--leads-border);
+  }
+
+  .section-pill-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .acquire .section-pill-icon { background: var(--acquire); }
+  .grow    .section-pill-icon { background: var(--grow); }
+  .retain  .section-pill-icon { background: var(--retain); }
+  .leads   .section-pill-icon { background: var(--leads); }
+
+  .section-pill-icon svg { width: 11px; height: 11px; color: #fff; }
+
+  .section-subtitle {
+    margin-left: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .section-output {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 8px;
+  }
+  .section-output svg { width: 13px; height: 13px; }
+
+  /* ── Card grid ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 1100px) {
+    .card-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px 16px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.18s, transform 0.18s, border-color 0.18s;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--c-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.22s ease;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .card:hover {
+    box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+    border-color: var(--c-border);
+  }
+  .card:hover::after { transform: scaleX(1); }
+
+  /* Section-based card theming */
+  .section-acquire .card { --c-accent: var(--acquire); --c-icon-bg: var(--acquire-bg); --c-icon: var(--acquire); --c-tag-bg: var(--acquire-bg); --c-tag: var(--acquire); --c-border: var(--acquire-border); }
+  .section-grow    .card { --c-accent: var(--grow);    --c-icon-bg: var(--grow-bg);    --c-icon: var(--grow);    --c-tag-bg: var(--grow-bg);    --c-tag: var(--grow);    --c-border: var(--grow-border); }
+  .section-retain  .card { --c-accent: var(--retain);  --c-icon-bg: var(--retain-bg);  --c-icon: var(--retain);  --c-tag-bg: var(--retain-bg);  --c-tag: var(--retain);  --c-border: var(--retain-border); }
+  .section-leads   .card { --c-accent: var(--leads);   --c-icon-bg: var(--leads-bg);   --c-icon: var(--leads);   --c-tag-bg: var(--leads-bg);   --c-tag: var(--leads);   --c-border: var(--leads-border); }
+
+  .card-icon-wrap {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--c-icon-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .card-icon-wrap svg {
+    width: 20px;
+    height: 20px;
+    color: var(--c-icon);
+  }
+
+  .card-body { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.35;
+    letter-spacing: -0.1px;
+  }
+
+  .card-desc {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    font-weight: 400;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2px;
+  }
+
+  .card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--c-tag);
+    background: var(--c-tag-bg);
+    padding: 2px 8px;
+    border-radius: 99px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .card-ai-badge {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .card:hover .card-ai-badge { opacity: 1; }
+  .card-ai-badge svg { width: 10px; height: 10px; }
+
+  /* ── Output strip ── */
+  .output-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+  }
+
+  .output-strip-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .output-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 99px;
+    border: 1px solid;
+  }
+  .output-chip svg { width: 11px; height: 11px; }
+  .chip-deck   { background: #eef3ff; color: var(--acquire); border-color: var(--acquire-border); }
+  .chip-crm    { background: #fef3c7; color: var(--retain); border-color: var(--retain-border); }
+  .chip-brief  { background: #f3eeff; color: var(--leads); border-color: var(--leads-border); }
+  .chip-expand { background: var(--grow-bg); color: var(--grow); border-color: var(--grow-border); }
+
+  .output-divider {
+    width: 1px; height: 14px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
+  /* Fade-in animation */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hub-section {
+    animation: fadeUp 0.4s ease both;
+  }
+  .hub-section:nth-child(1) { animation-delay: 0.05s; }
+  .hub-section:nth-child(2) { animation-delay: 0.12s; }
+  .hub-section:nth-child(3) { animation-delay: 0.19s; }
+  .hub-section:nth-child(4) { animation-delay: 0.26s; }
+
+  /* Stagger cards */
+  .card { animation: fadeUp 0.35s ease both; }
+  .card:nth-child(1) { animation-delay: 0.08s; }
+  .card:nth-child(2) { animation-delay: 0.13s; }
+  .card:nth-child(3) { animation-delay: 0.18s; }
+  .card:nth-child(4) { animation-delay: 0.23s; }
+  .card:nth-child(5) { animation-delay: 0.28s; }
+
+
+  /* ── Drawer (prototype) ── */
+  .drawer-overlay{
+    position: fixed; inset: 0;
+    background: rgba(17,24,39,0.35);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.18s ease;
+    z-index: 50;
+  }
+  .drawer{
+    position: fixed; top: 0; right: 0;
+    width: 420px; max-width: calc(100vw - 24px);
+    height: 100vh;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    transform: translateX(110%);
+    transition: transform 0.22s ease;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .drawer.open{ transform: translateX(0); }
+  .drawer-overlay.open{ opacity: 1; pointer-events: auto; }
+
+  .drawer-header{
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .drawer-title-wrap{ display:flex; align-items:center; gap:10px; }
+  .drawer-title{ font-size: 15px; font-weight: 700; letter-spacing: -0.2px; }
+  .drawer-pill{
+    font-size: 10px; font-weight: 800; letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  .drawer-close{
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    display:flex; align-items:center; justify-content:center;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+  }
+  .drawer-close:hover{ color: var(--text-primary); border-color: #c0c8d8; }
+
+  .drawer-body{ padding: 16px 18px 22px; overflow: auto; display:flex; flex-direction:column; gap: 14px; }
+  .drawer-desc{ color: var(--text-secondary); font-size: 12.5px; line-height: 1.55; }
+
+  .drawer-block{ border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 12px; }
+  .drawer-block-label{ font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+
+  .drawer-inputs{ display:flex; flex-direction:column; gap:10px; }
+  .drawer-field{ display:flex; flex-direction:column; gap:6px; }
+  .drawer-field span{ font-size: 11px; color: var(--text-secondary); }
+  .drawer-field input, .drawer-field textarea{
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 10px;
+    font-family: inherit;
+    font-size: 12.5px;
+    outline: none;
+    background: #fff;
+  }
+  .drawer-field input:focus, .drawer-field textarea:focus{ border-color: #c0c8d8; box-shadow: 0 0 0 3px rgba(45,91,227,0.12); }
+
+  .drawer-actions{ display:flex; flex-direction:column; gap: 10px; }
+
+  .drawer-output{
+    font-size: 12.5px;
+    color: var(--text-primary);
+    line-height: 1.55;
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    min-height: 120px;
+    white-space: pre-wrap;
+  }
+  .drawer-output-meta{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top: 10px;
+    font-size: 11px; color: var(--text-muted);
+  }
+  .drawer-feedback{
+    color: var(--acquire);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .drawer-feedback:hover{ text-decoration: underline; }
+
+  .recent-runs{ display:flex; flex-direction:column; gap: 8px; }
+  .recent-item{
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    background: #fff;
+    display:flex; flex-direction:column; gap: 3px;
+  }
+  .recent-item .t{ font-size: 12px; font-weight: 700; color: var(--text-primary); }
+  .recent-item .m{ font-size: 11.5px; color: var(--text-secondary); line-height: 1.4; }
+  .recent-item .s{ font-size: 10.5px; color: var(--text-muted); }
+
+  @media (max-width: 880px){
+    .sidebar{ display:none; }
+    .main{ padding: 22px 18px 36px; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ── Sidebar ── -->
+<aside class="sidebar">
+  <div class="logo">
+    <span class="l">L</span><span class="u">U</span><span class="c">C</span><span class="i">I</span><span class="d">D</span>
+  </div>
+
+  <div class="nav-section-label">Sales</div>
+  <div class="nav-item active">
+    Sales Hub
+    <span class="badge badge-new">New</span>
+  </div>
+  <div class="nav-sub active">Acquire</div>
+  <div class="nav-sub">Grow</div>
+  <div class="nav-sub">Retain</div>
+  <div class="nav-sub">Leads</div>
+
+  <div class="nav-section-label">Reporting</div>
+  <div class="nav-item">Dashboards</div>
+  <div class="nav-item">SmartSlides™ <span class="badge badge-new">New</span></div>
+  <div class="nav-item">Report Studio</div>
+  <div class="nav-item">Quick Report</div>
+  <div class="nav-item">Report Scheduler</div>
+
+  <div class="nav-section-label">Report Enhancements</div>
+  <div class="nav-item">AI Agents <span class="badge badge-ai">AI</span></div>
+  <div class="nav-item">AI Agent Insights</div>
+  <div class="nav-item">Executive Summaries</div>
+  <div class="nav-item">Report Covers</div>
+
+  <div class="nav-section-label">Performance Tracking</div>
+  <div class="nav-item">Goals</div>
+  <div class="nav-item">Alerts</div>
+
+  <div class="nav-section-label">Leads</div>
+  <div class="nav-item">Leads Dashboard</div>
+  <div class="nav-item">Manage Leads</div>
+  <div class="nav-item">End Customers</div>
+  <div class="nav-item">Lead Tags</div>
+</aside>
+
+<!-- ── Main ── -->
+<main class="main">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-title">
+        Sales Hub
+        <span class="page-title-badge">Beta</span>
+      </div>
+      <div class="page-subtitle">AI-powered tools to acquire, grow, and retain clients — synced to your CRM.</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Search tools
+      </button>
+      <button class="btn btn-primary">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Connect CRM
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ ACQUIRE ══ -->
+  <div class="hub-section section-acquire">
+    <div class="section-header">
+      <div class="section-pill acquire">
+        <div class="section-pill-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        Acquire · New Business
+      </div>
+      <span class="section-subtitle">Win net-new clients with AI-generated collateral</span>
+      <div class="section-output">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M9 12h6M9 16h4M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+        Outputs: Proposal + SmartSlides deck + CRM Opportunity
+      </div>
+    </div>
+
+    <div class="card-grid">
+
+      <!-- RFP Responder -->
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6M9 17h4"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">RFP Responder</div>
+          <div class="card-desc">Auto-draft RFP responses from your templates and past wins</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Respond</div>
+          <div class="card-ai-badge">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>
+            AI
+          </div>
+        </div>
+      </div>
+
+      <!-- Proposal Builder -->
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Proposal Builder</div>
+          <div class="card-desc">Generate proposal-ready narratives scoped to each opportunity</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Build</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+
+      <!-- Competitor Audit -->
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M8 11h6M11 8v6"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Competitor Audit</div>
+          <div class="card-desc">Surface competitive gaps and positioning opportunities per account</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Audit</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+
+      <!-- Case Study Creator -->
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Case Study Creator</div>
+          <div class="card-desc">Turn campaign results into client-ready proof stories</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Create</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+
+      <!-- Demo Brief -->
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Demo Brief</div>
+          <div class="card-desc">Pre-call brief with discovery context and suggested talking points</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Brief</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Output strip -->
+    <div class="output-strip">
+      <span class="output-strip-label">Output →</span>
+      <span class="output-chip chip-deck">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        SmartSlides Deck
+      </span>
+      <span class="output-chip chip-brief">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 9 20 9"/></svg>
+        Proposal Narrative
+      </span>
+      <div class="output-divider"></div>
+      <span class="output-chip chip-crm">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        CRM Opportunity
+      </span>
+    </div>
+  </div>
+
+  <!-- ══ GROW ══ -->
+  <div class="hub-section section-grow">
+    <div class="section-header">
+      <div class="section-pill grow">
+        <div class="section-pill-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        Grow · Expansion
+      </div>
+      <span class="section-subtitle">Identify upsell signals and expansion opportunities within existing accounts</span>
+      <div class="section-output">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M9 12h6M9 16h4M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+        Outputs: Expansion pitch deck + CRM Deal / Task / Note
+      </div>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Expansion Opportunities</div>
+          <div class="card-desc">Detect accounts ready to grow based on usage and performance trends</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Detect</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h4v5H7zM13 11h4"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Budget Reallocation Signals</div>
+          <div class="card-desc">Spot underperforming spend that should shift to winning channels</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Signal</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="4"/><circle cx="16" cy="16" r="4"/><path d="M12 8h4M8 12v4"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Cross-Sell Recommendations</div>
+          <div class="card-desc">Surface adjacent services based on account profile and gaps</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Recommend</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Value Moments</div>
+          <div class="card-desc">Identify high-impact moments to demonstrate ROI and deepen trust</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Highlight</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="output-strip">
+      <span class="output-strip-label">Output →</span>
+      <span class="output-chip chip-expand">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        Expansion Pitch Deck
+      </span>
+      <div class="output-divider"></div>
+      <span class="output-chip chip-crm">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        CRM Deal
+      </span>
+      <span class="output-chip chip-crm">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        Task / Note
+      </span>
+    </div>
+  </div>
+
+  <!-- ══ RETAIN ══ -->
+  <div class="hub-section section-retain">
+    <div class="section-header">
+      <div class="section-pill retain">
+        <div class="section-pill-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        Retain · Renewal
+      </div>
+      <span class="section-subtitle">Reduce churn risk and make every renewal a confident conversation</span>
+      <div class="section-output">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M9 12h6M9 16h4M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+        Outputs: Renewal / QBR brief + deck + CRM risk flags
+      </div>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Churn Risk Detector</div>
+          <div class="card-desc">Flag at-risk accounts using engagement drops and health signals</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Alert</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Renewal Prep</div>
+          <div class="card-desc">Auto-assemble renewal talking points, history, and next steps</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Prep</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><path d="M18 6h5v5"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Efficiency Gains</div>
+          <div class="card-desc">Show clients where automation and optimization delivered real savings</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Prove</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Client Brief Generator</div>
+          <div class="card-desc">One-click QBR brief with account health, wins, and priorities</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Generate</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="output-strip">
+      <span class="output-strip-label">Output →</span>
+      <span class="output-chip chip-brief">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>
+        Renewal / QBR Brief
+      </span>
+      <span class="output-chip chip-deck">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        QBR Deck
+      </span>
+      <div class="output-divider"></div>
+      <span class="output-chip chip-crm">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+        Risk Flags + Tasks
+      </span>
+    </div>
+  </div>
+
+  <!-- ══ LEADS ══ -->
+  <div class="hub-section section-leads">
+    <div class="section-header">
+      <div class="section-pill leads">
+        <div class="section-pill-icon">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        Leads · Top of Funnel
+      </div>
+      <span class="section-subtitle">Capture, qualify, and route inbound leads into your CRM automatically</span>
+      <div class="section-output">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M9 12h6M9 16h4M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+        Outputs: CRM Sync (bi-directional)
+      </div>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Lead Capture</div>
+          <div class="card-desc">Ingest leads from forms, ads, and integrations into a unified queue</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Capture</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M10 11l-3 6M14 11l3 6"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Routing</div>
+          <div class="card-desc">Assign leads to the right rep based on territory, tier, and capacity rules</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Route</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Lead Quality</div>
+          <div class="card-desc">Score and prioritize leads by fit, intent signals, and ICP match</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Score</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+
+      <div class="card" role="button" tabindex="0">
+        <div class="card-icon-wrap">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title">CRM Sync</div>
+          <div class="card-desc">Bi-directional sync keeps leads, contacts, and deals always in step</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-tag">Sync</div>
+          <div class="card-ai-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 8v4l3 3"/></svg>AI</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="output-strip">
+      <span class="output-strip-label">Output →</span>
+      <span class="output-chip chip-brief">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+        CRM Sync (bi-directional)
+      </span>
+      <span class="output-chip chip-crm">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        Contacts + Leads
+      </span>
+    </div>
+  </div>
+
+</main>
+
+
+<!-- ── Tool Drawer (Prototype) ── -->
+<div id="drawerOverlay" class="drawer-overlay" aria-hidden="true"></div>
+<aside id="toolDrawer" class="drawer" aria-hidden="true" aria-label="Tool details">
+  <div class="drawer-header">
+    <div class="drawer-title-wrap">
+      <div id="drawerTitle" class="drawer-title">Tool</div>
+      <div id="drawerPill" class="drawer-pill">AI</div>
+    </div>
+    <button id="drawerClose" class="drawer-close" aria-label="Close">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    <div id="drawerDesc" class="drawer-desc">Description</div>
+
+    <div class="drawer-block">
+      <div class="drawer-block-label">Inputs (mock)</div>
+      <div class="drawer-inputs">
+        <label class="drawer-field">
+          <span>Account / Client</span>
+          <input id="inputAccount" type="text" placeholder="e.g., Acme Dental (SF)"/>
+        </label>
+        <label class="drawer-field">
+          <span>CRM Opportunity</span>
+          <input id="inputOpp" type="text" placeholder="e.g., Renewal + Add-on modules"/>
+        </label>
+        <label class="drawer-field">
+          <span>Notes</span>
+          <textarea id="inputNotes" rows="4" placeholder="What should the tool focus on?"></textarea>
+        </label>
+      </div>
+    </div>
+
+    <div class="drawer-actions">
+      <button id="btnGenerate" class="btn btn-primary" style="width:100%; justify-content:center;">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path d="M12 3v18M3 12h18"/>
+        </svg>
+        Generate (mock)
+      </button>
+      <button id="btnCopy" class="btn btn-ghost" style="width:100%; justify-content:center;">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+        </svg>
+        Copy output
+      </button>
+    </div>
+
+    <div class="drawer-block">
+      <div class="drawer-block-label">Output (mock)</div>
+      <div id="drawerOutput" class="drawer-output">
+        Click <b>Generate</b> to see a sample output.
+      </div>
+      <div class="drawer-output-meta">
+        <span id="outputMetaLeft">Saved locally</span>
+        <a id="feedbackLink" class="drawer-feedback" href="#" target="_blank" rel="noreferrer">Send feedback</a>
+      </div>
+    </div>
+
+    <div class="drawer-block">
+      <div class="drawer-block-label">Recent runs</div>
+      <div id="recentRuns" class="recent-runs">No runs yet.</div>
+    </div>
+  </div>
+</aside>
+
+
+<script>
+/**
+ * Sales Hub Prototype Enhancements
+ * - Click any card to open a right-side drawer
+ * - "Generate" shows mocked outputs + saves recent runs to localStorage
+ * - Optional feedback link via ?feedback=<url> query param
+ */
+(function () {
+  const drawer = document.getElementById('toolDrawer');
+  const overlay = document.getElementById('drawerOverlay');
+  const closeBtn = document.getElementById('drawerClose');
+
+  const titleEl = document.getElementById('drawerTitle');
+  const descEl = document.getElementById('drawerDesc');
+  const pillEl = document.getElementById('drawerPill');
+  const outputEl = document.getElementById('drawerOutput');
+  const recentEl = document.getElementById('recentRuns');
+
+  const inputAccount = document.getElementById('inputAccount');
+  const inputOpp = document.getElementById('inputOpp');
+  const inputNotes = document.getElementById('inputNotes');
+
+  const btnGenerate = document.getElementById('btnGenerate');
+  const btnCopy = document.getElementById('btnCopy');
+  const feedbackLink = document.getElementById('feedbackLink');
+  const outputMetaLeft = document.getElementById('outputMetaLeft');
+
+  const qs = new URLSearchParams(window.location.search);
+  const feedbackUrl = qs.get('feedback') || '';
+  if (feedbackUrl) feedbackLink.href = feedbackUrl;
+  else feedbackLink.href = 'https://forms.gle/REPLACE_ME'; // replace in README
+
+  // optional prefill account from URL
+  const prefillAccount = qs.get('account') || '';
+  if (prefillAccount) inputAccount.value = prefillAccount;
+
+  const STORAGE_KEY = 'sales_hub_recent_runs_v1';
+
+  function openDrawer() {
+    drawer.classList.add('open');
+    overlay.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    overlay.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    overlay.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+
+  function escapeHtml(str) {
+    return (str || '').replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+    }[m]));
+  }
+
+  function nowStamp() {
+    const d = new Date();
+    return d.toLocaleString(undefined, { year:'numeric', month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+  }
+
+  function getRecent() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) { return []; }
+  }
+
+  function setRecent(items) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
+  }
+
+  function renderRecent() {
+    const items = getRecent();
+    if (!items.length) {
+      recentEl.textContent = 'No runs yet.';
+      return;
+    }
+    recentEl.innerHTML = items.map(it => `
+      <div class="recent-item">
+        <div class="t">${escapeHtml(it.tool)}</div>
+        <div class="m">${escapeHtml(it.account || '—')} • ${escapeHtml(it.opp || '—')}</div>
+        <div class="s">${escapeHtml(it.ts)}</div>
+      </div>
+    `).join('');
+  }
+
+  function mockOutput(tool, section) {
+    const account = inputAccount.value.trim() || 'Example Client';
+    const opp = inputOpp.value.trim() || 'Example Opportunity';
+    const notes = inputNotes.value.trim();
+
+    // Different templates per section to feel real
+    if (section === 'Acquire') {
+      return `Proposal Narrative (mock)
+
+Client: ${account}
+Opportunity: ${opp}
+
+1) Situation
+- ${account} wants faster, clearer performance storytelling across channels.
+
+2) Our approach
+- Unified reporting + automated executive summaries.
+- SmartSlides deck for stakeholder-ready updates.
+
+3) Why now
+- Reduce manual reporting hours and speed up optimization decisions.
+
+Next step
+- Share 3 sample slides + a 10-min walkthrough.
+
+Notes
+- ${notes || '—'}`;
+    }
+    if (section === 'Grow') {
+      return `Expansion Brief (mock)
+
+Account: ${account}
+Signal: Usage + performance indicates readiness for additional modules.
+
+Recommended upsell:
+- Add Benchmarks + Scheduled SmartEmail nudges
+- Add workflow automation for recurring QBRs
+
+Proof points:
+- Time saved: ~3–6 hrs/week for reporting ops
+- Faster action: alerts + narratives reduce “blind spots”
+
+Action
+- Create CRM task: “Discuss expansion package”
+
+Notes
+- ${notes || '—'}`;
+    }
+    if (section === 'Retain') {
+      return `Renewal / QBR Prep (mock)
+
+Account: ${account}
+Risk scan:
+- Watch for engagement dips, fewer logins, missing goals.
+
+Win recap:
+- Key improvements in the last 30–90 days (auto-populated in real product).
+
+Recommended renewal narrative:
+- Tie outcomes to business KPIs; show benchmark position; define next-quarter goals.
+
+Next actions
+- Schedule renewal call; attach QBR deck; add CRM risk flag if needed.
+
+Notes
+- ${notes || '—'}`;
+    }
+    // Leads
+    return `Lead Summary (mock)
+
+Lead source: Forms + Ads + Integrations
+Proposed routing:
+- Assign based on territory + capacity
+- Auto-create CRM lead/contact
+
+Quality score (mock): 78/100
+- ICP match: Strong
+- Intent: Medium
+- Urgency: High
+
+Next action
+- Notify owner + draft first-touch email.
+
+Notes
+- ${notes || '—'}`;
+  }
+
+  // Attach click handlers to cards with inferred section + title/desc
+  document.querySelectorAll('.hub-section').forEach(sectionEl => {
+    const sectionName = sectionEl.classList.contains('section-acquire') ? 'Acquire'
+      : sectionEl.classList.contains('section-grow') ? 'Grow'
+      : sectionEl.classList.contains('section-retain') ? 'Retain'
+      : 'Leads';
+
+    sectionEl.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        const t = card.querySelector('.card-title')?.textContent?.trim() || 'Tool';
+        const d = card.querySelector('.card-desc')?.textContent?.trim() || '';
+        titleEl.textContent = t;
+        descEl.textContent = d;
+        pillEl.textContent = sectionName;
+
+        // reset output
+        outputEl.innerHTML = 'Click <b>Generate</b> to see a sample output.';
+        outputMetaLeft.textContent = 'Saved locally';
+
+        // update "active" on sidebar subs
+        document.querySelectorAll('.nav-sub').forEach(n => n.classList.remove('active'));
+        const sub = Array.from(document.querySelectorAll('.nav-sub')).find(n => n.textContent.trim() === sectionName);
+        if (sub) sub.classList.add('active');
+
+        renderRecent();
+        openDrawer();
+      });
+    });
+  });
+
+  btnGenerate.addEventListener('click', () => {
+    const tool = titleEl.textContent.trim();
+    const section = pillEl.textContent.trim();
+    const out = mockOutput(tool, section);
+    outputEl.textContent = out;
+
+    const entry = {
+      tool,
+      section,
+      account: inputAccount.value.trim(),
+      opp: inputOpp.value.trim(),
+      ts: nowStamp()
+    };
+    const items = getRecent();
+    items.unshift(entry);
+    setRecent(items.slice(0, 6));
+    renderRecent();
+    outputMetaLeft.textContent = 'Saved to this browser';
+  });
+
+  btnCopy.addEventListener('click', async () => {
+    const text = outputEl.textContent || '';
+    try {
+      await navigator.clipboard.writeText(text);
+      outputMetaLeft.textContent = 'Copied to clipboard';
+      setTimeout(() => outputMetaLeft.textContent = 'Saved to this browser', 1200);
+    } catch (e) {
+      outputMetaLeft.textContent = 'Copy failed (browser permission)';
+      setTimeout(() => outputMetaLeft.textContent = 'Saved to this browser', 1400);
+    }
+  });
+
+  closeBtn.addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
+  // first paint of recent runs
+  renderRecent();
+
+  // Keyboard activation for cards
+  document.querySelectorAll('.card[tabindex="0"]').forEach(el => {
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>
